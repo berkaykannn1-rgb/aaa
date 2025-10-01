@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="sol-alt-mesaj">
+        benimle iki yil sonra 21 agustosta çekirdek kola&nbsp;yap&nbsp;tmm?
+        <div id="butonlar" style="margin-top:8px; display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
+            <div style="display:flex; gap:8px;">
+                <button id="onayla-btn" type="button">Onayla</button>
+                <button id="reddet-btn" type="button">Reddet</button>
+            </div>
+            <button id="sozlesme-btn" type="button" style="margin-top:2px; background:#fff; color:#222f3e; border:1px solid #d1d8e0;">Sözleşmeyi görüntülemek için tıklayınız.</button>
+        </div>
+    </div>
+    <div id="sonuc-mesaj" style="display:none;"></div>
+    <div id="countdown-container">
+        <div id="countdown">
+            <span id="days">0</span> gün
+            <span id="hours">00</span> saat
+            <span id="minutes">00</span> dakika
+            <span id="seconds">00</span> saniye
+        </div>
+    </div>
+    <img src="cekirdek.png" alt="Çekirdek" id="cekirdek-img">
+    <style>
+        #butonlar button {
+            padding: 4px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-weight: 500;
+            background: #f1f2f6;
+            color: #222f3e;
+            transition: background 0.15s;
+        }
+        #butonlar button:hover {
+            background: #d1d8e0;
+        }
+        #sonuc-mesaj {
+            margin-top: 18px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        #sol-alt-mesaj {
+            position: fixed;
+            left: 60px;
+            bottom: 56px;
+            background: rgba(255,255,255,0.92);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 4px 9px;
+            font-size: 0.85rem;
+            color: #222f3e;
+            font-weight: 500;
+            z-index: 120;
+            max-width: 90vw;
+        }
+        @media (max-width: 480px) {
+            #sol-alt-mesaj {
+                left: 38px;
+                bottom: 36px;
+                padding: 3px 6px;
+                font-size: 0.72rem;
+            }
+        }
+        #cekirdek-img {
+            position: fixed;
+            left: 12px;
+            bottom: 56px;
+            width: 44px;
+            height: auto;
+            opacity: 0.92;
+            z-index: 100;
+            transition: transform 0.2s;
+        }
+        #cekirdek-img:hover {
+            transform: scale(1.08) rotate(-8deg);
+            opacity: 1;
+        }
+        @media (max-width: 480px) {
+            #cekirdek-img {
+                width: 28px;
+                left: 6px;
+                bottom: 36px;
+            }
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #countdown-container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 16px;
+            max-width: 340px;
+            width: 90vw;
+            text-align: center;
+        }
+        #countdown {
+            font-size: 1rem;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        #countdown span {
+            font-weight: bold;
+            color: #2d98da;
+            font-size: 1.2rem;
+        }
+        @media (max-width: 480px) {
+            #countdown-container {
+                padding: 18px 2px;
+                font-size: 0.95rem;
+            }
+            #countdown {
+                font-size: 0.95rem;
+            }
+            #countdown span {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <script>
+        // Sözleşme butonu
+        const sozlesmeBtn = document.getElementById('sozlesme-btn');
+        if (sozlesmeBtn) {
+            sozlesmeBtn.onclick = function() {
+                window.open('https://berkaykannn1-rgb.github.io/s-zlesme/', '_blank');
+            };
+        }
+        // Onayla/Reddet butonları ve mesaj gösterimi
+        const onaylaBtn = document.getElementById('onayla-btn');
+        const reddetBtn = document.getElementById('reddet-btn');
+        const sonucMesaj = document.getElementById('sonuc-mesaj');
+        const countdownContainer = document.getElementById('countdown-container');
+        if (onaylaBtn && reddetBtn && sonucMesaj && countdownContainer) {
+            onaylaBtn.onclick = function() {
+                sonucMesaj.textContent = 'Anlaştık.';
+                sonucMesaj.style.color = '#27ae60';
+                sonucMesaj.style.display = 'block';
+                countdownContainer.insertAdjacentElement('afterend', sonucMesaj);
+            };
+            reddetBtn.onclick = function() {
+                sonucMesaj.textContent = '>:(';
+                sonucMesaj.style.color = '#e74c3c';
+                sonucMesaj.style.display = 'block';
+                countdownContainer.insertAdjacentElement('afterend', sonucMesaj);
+            };
+        }
+        // 21 Ağustos 2027 00:00:00 tarihi
+        const targetDate = new Date('2027-08-21T00:00:00');
+        function updateCountdown() {
+            const now = new Date();
+            let diff = targetDate - now;
+            if (diff < 0) diff = 0;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
